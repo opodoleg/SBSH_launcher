@@ -13,4 +13,6 @@ saved_games.json
 download_history.json
 downloaded_mods.json
 *.log
+.pytest_cache/
+.ruff_cache/
 

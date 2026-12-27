@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 import threading
+from typing import Optional
 import webbrowser
 
 from PyQt6.QtCore import QSettings, Qt, QThread, QTimer, pyqtSignal
@@ -1307,7 +1308,7 @@ class DownloadsTabWidget(QWidget):
     def get_qb_url(self):
         if self.get_qb_url_callback:
             return self.get_qb_url_callback()
-        return "http://localhost:1489"
+        return os.getenv("QB_URL", "http://localhost:8080")
 
     def fetch_torrents(self):
         if self.fetch_worker and self.fetch_worker.isRunning():

@@ -130,7 +130,7 @@ class SettingsTabWidget(QWidget):
         # Папка сохранения игр
         games_row = QHBoxLayout()
         self.games_path_input = QLineEdit()
-        self.games_path_input.setPlaceholderText("Папка по умолчанию для скачивания игр (например: G:\\games)")
+        self.games_path_input.setPlaceholderText("Папка по умолчанию для скачивания игр (например: C:\\Games)")
         browse_games_btn = QPushButton("Обзор...")
         browse_games_btn.setObjectName("secondaryBtn")
         browse_games_btn.clicked.connect(self.select_games_folder)
@@ -147,7 +147,7 @@ class SettingsTabWidget(QWidget):
         qb_row = QHBoxLayout()
         qb_label = QLabel("Адрес qBittorrent Web UI:")
         self.qb_url_input = QLineEdit()
-        self.qb_url_input.setPlaceholderText("http://localhost:1489")
+        self.qb_url_input.setPlaceholderText("http://localhost:8080")
         test_qb_btn = QPushButton("Проверить связь")
         test_qb_btn.setObjectName("secondaryBtn")
         test_qb_btn.clicked.connect(self.test_qb_connection)
@@ -287,14 +287,15 @@ class SettingsTabWidget(QWidget):
 
     def load_settings(self):
         # Читаем сохраненные значения
+        default_games_dir = os.getenv("TORRENT_SAVE_PATH") or os.path.join(os.path.expanduser("~"), "Downloads")
         self.games_path_input.setText(
-            self.settings.value("games_save_path", r"G:\games")
+            self.settings.value("games_save_path", default_games_dir)
         )
         self.qb_url_input.setText(
-            self.settings.value("qb_url", "http://localhost:1489")
+            self.settings.value("qb_url", os.getenv("QB_URL", "http://localhost:8080"))
         )
         self.steamcmd_input.setText(
-            self.settings.value("steamcmd_path", r"G:\SteamCMD\steamcmd.exe")
+            self.settings.value("steamcmd_path", os.getenv("STEAMCMD_PATH", ""))
         )
         self.mods_path_input.setText(
             self.settings.value("mods_folder", "")

@@ -38,7 +38,7 @@ def check_steamcmd(steamcmd_path: str) -> dict:
 
 
 if __name__ == "__main__":
-    test_path = r"G:\SteamCMD\steamcmd.exe"
+    test_path = os.getenv("STEAMCMD_PATH", r"C:\SteamCMD\steamcmd.exe")
     print(f"Проверка SteamCMD по пути: {test_path}")
     result = check_steamcmd(test_path)
     if result["success"]:

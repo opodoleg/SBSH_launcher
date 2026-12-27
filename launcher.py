@@ -229,13 +229,14 @@ class SBSHLauncher(QMainWindow):
     # ---------------- ГЕТТЕРЫ НАСТРОЕК ----------------
 
     def get_games_save_path(self):
-        return self.settings.value("games_save_path", r"G:\games")
+        default_dir = os.getenv("TORRENT_SAVE_PATH") or os.path.join(os.path.expanduser("~"), "Downloads")
+        return self.settings.value("games_save_path", default_dir)
 
     def get_qb_url(self):
-        return self.settings.value("qb_url", "http://localhost:1489")
+        return self.settings.value("qb_url", os.getenv("QB_URL", "http://localhost:8080"))
 
     def get_steamcmd_path(self):
-        return self.settings.value("steamcmd_path", r"G:\SteamCMD\steamcmd.exe")
+        return self.settings.value("steamcmd_path", os.getenv("STEAMCMD_PATH", ""))
 
     def get_mods_folder(self):
         return self.settings.value("mods_folder", "")

@@ -16,7 +16,7 @@ if getattr(sys, 'frozen', False):
 load_dotenv()
 
 # Путь по умолчанию для загрузки игр/файлов (можно переопределить через .env TORRENT_SAVE_PATH)
-DEFAULT_SAVE_PATH = os.getenv('TORRENT_SAVE_PATH', 'G:/games')
+DEFAULT_SAVE_PATH = os.getenv('TORRENT_SAVE_PATH') or os.path.join(os.path.expanduser('~'), 'Downloads')
 
 
 class RuTrackerParser:
@@ -256,12 +256,12 @@ def add_to_qbittorrent(torrent_path, save_path=DEFAULT_SAVE_PATH):
   save_path = os.path.abspath(save_path)
   os.makedirs(save_path, exist_ok=True)
 
-  # 1. Добавление через Web API qBittorrent (если запущен веб-интерфейс, например, порт 1489 или 8080)
+  # 1. Добавление через Web API qBittorrent (если запущен веб-интерфейс, например, порт 8080)
   # Этот метод добавляет торрент бесшумно в фоне сразу по указанному пути, минуя любые всплывающие окна
-  qb_urls = [
-      os.getenv('QB_URL', 'http://localhost:1489'),
+  qb_urls = list(dict.fromkeys([
+      os.getenv('QB_URL', 'http://localhost:8080'),
       'http://localhost:8080',
-  ]
+  ]))
   for qb_url in qb_urls:
     try:
       with open(abs_path, 'rb') as f:

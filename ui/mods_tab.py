@@ -1082,7 +1082,7 @@ class ModsTabWidget(QWidget):
     def get_steamcmd_path(self):
         if self.get_steamcmd_path_callback:
             return self.get_steamcmd_path_callback()
-        return r"G:\SteamCMD\steamcmd.exe"
+        return os.getenv("STEAMCMD_PATH", "")
 
     def get_mods_folder(self):
         if self.get_mods_folder_callback:
