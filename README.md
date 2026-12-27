@@ -35,7 +35,6 @@ SBSH_launcher/
 ├── SBSH_Launcher.spec       # Спецификация PyInstaller
 ├── download_rules.json      # Правила сортировки файлов по расширениям
 ├── requirements.txt         # Зависимости (используется сборкой и pip)
-├── pyproject.toml           # Метаданные проекта, зависимости, конфиг ruff и pytest
 ├── .env.example             # Пример переменных окружения
 ├── Modl/                    # Интеграции со Steam и Nexus Mods
 │   ├── Nexus_api.py
@@ -61,11 +60,6 @@ SBSH_launcher/
 │   ├── mods_tab.py
 │   ├── settings_tab.py
 │   └── styles.py
-└── tests/                   # Юнит-тесты
-    ├── test_duplicate_cleaner.py
-    ├── test_installed_mods.py
-    ├── test_mod_extractor.py
-    └── test_mod_packs.py
 ```
 
 ## Установка и запуск из исходников
@@ -123,10 +117,3 @@ python launcher.py
 ```
 
 Скрипт вызывает PyInstaller с файлом `SBSH_Launcher.spec` и копирует готовый `SBSH_Launcher.exe` в корень проекта.
-
-## Тесты и линтер
-
-```powershell
-pytest
-ruff check .
-```
